@@ -301,6 +301,16 @@ export default function Home() {
                     tech: [],
                   },
                   {
+                    id: 12,
+                    projectName: "Chalkline",
+                    company: "UMD × Startup Shell Hackathon 2026",
+                    shortDescription: "Pins each line of a contractor’s quote to a 3D model so homeowners can see exactly what the price covers.",
+                    thumbnail: "",
+                    video: "/videos/chalkline-video.mp4",
+                    githubUrl: "https://github.com/HackedRico/chalkline",
+                    tech: [],
+                  },
+                  {
                     id: 1,
                     projectName: "DataVision",
                     company: "Bitcamp 2025",
