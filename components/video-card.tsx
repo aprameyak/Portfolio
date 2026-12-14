@@ -259,9 +259,9 @@ export function VideoCard({
             </video>
             {videoControls}
           </>
-        ) : (
+        ) : project.thumbnail ? (
           <img
-            src={project.thumbnail || "/placeholder-user.jpg"}
+            src={project.thumbnail}
             alt={project.projectName || "Project thumbnail"}
             className={cn(
               "absolute inset-0 h-full w-full transition-all duration-700",
@@ -271,7 +271,7 @@ export function VideoCard({
               !isActive && "brightness-[2] saturate-0",
             )}
           />
-        )}
+        ) : null}
       </div>
 
       {(project.company || project.shortDescription || project.githubUrl) && (

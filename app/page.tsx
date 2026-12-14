@@ -96,7 +96,6 @@ export default function Home() {
         const visibility =
           visibleHeight / Math.min(rect.height, viewportHeight);
 
-        // Prefer sections that are near the top of the viewport
         const topProximity =
           rect.top >= 0 && rect.top < viewportHeight * 0.5 ? 1.2 : 1;
         const adjustedVisibility = visibility * topProximity;
@@ -191,10 +190,8 @@ export default function Home() {
 
       setLinkedVideoId(videoId);
       setHoveredId(videoId);
-      // Place immediately, then do one smooth correction after transition.
       scrollVideoIntoPosition(target, "auto");
 
-      // Correct final position after card expand/collapse transition settles.
       if (correctionTimerId !== null) {
         window.clearTimeout(correctionTimerId);
       }
