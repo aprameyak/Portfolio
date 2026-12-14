@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { VideoCard } from "@/components/video-card";
 
@@ -223,7 +224,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground relative">
       <nav className="fixed left-8 top-1/2 -translate-y-1/2 z-10 hidden lg:block">
         <div className="flex flex-col gap-4">
-          {["intro", "work", "connect"].map((section) => (
+          {["intro", "work", "certifications", "connect"].map((section) => (
             <button
               key={section}
               onClick={() =>
@@ -418,9 +419,41 @@ export default function Home() {
         </section>
 
         <section
-          id="connect"
+          id="certifications"
           ref={(el) => {
             sectionsRef.current[2] = el;
+          }}
+          className="py-10 sm:py-10 opacity-0"
+        >
+          <div className="space-y-12 sm:space-y-16">
+            <h2 className="text-3xl sm:text-4xl font-light">Certifications</h2>
+
+            <div className="flex flex-col gap-4">
+              {[
+                "f1f8ef56-36dc-4380-a7b8-b789c60818ba",
+                "04493728-07b1-4527-964f-d82092a8f845",
+                "5d78fc65-1e86-4316-a32b-613d537f1a19",
+              ].map((badgeId) => (
+                <div
+                  key={badgeId}
+                  data-iframe-width="150"
+                  data-iframe-height="270"
+                  data-share-badge-id={badgeId}
+                  data-share-badge-host="https://www.credly.com"
+                />
+              ))}
+            </div>
+            <Script
+              src="https://cdn.credly.com/assets/utilities/embed.js"
+              strategy="lazyOnload"
+            />
+          </div>
+        </section>
+
+        <section
+          id="connect"
+          ref={(el) => {
+            sectionsRef.current[3] = el;
           }}
           className="py-10 sm:py-10 opacity-0"
         >
