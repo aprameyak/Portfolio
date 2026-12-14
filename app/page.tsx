@@ -290,6 +290,7 @@ export default function Home() {
                     shortDescription: "M365 Copilot Growth, Value, and Gamification",
                     thumbnail: "/msftlogo.png",
                     video: "",
+                    githubUrl: "https://www.microsoft.com/",
                     tech: [],
                   },
                   {
@@ -299,6 +300,7 @@ export default function Home() {
                     shortDescription: "Lean Agile Center of Excellence",
                     thumbnail: "/lmlogo.png",
                     video: "",
+                    githubUrl: "https://www.lockheedmartin.com/",
                     tech: [],
                   },
                   {
@@ -368,6 +370,7 @@ export default function Home() {
                     shortDescription: "Security compliance and vulnerability assessment platform.",
                     thumbnail: "",
                     video: "/videos/scout_vid.mp4",
+                    githubUrl: "https://appdevclub.com/",
                     tech: [],
                   },
                   {
@@ -377,6 +380,7 @@ export default function Home() {
                     shortDescription: "Automated audit workflow tool for financial compliance and reporting.",
                     thumbnail: "",
                     video: "/videos/bah-video.mp4",
+                    githubUrl: "https://appdevclub.com/",
                     tech: [],
                   },
                   {
@@ -386,6 +390,7 @@ export default function Home() {
                     shortDescription: "Healthcare management platform for patient care coordination.",
                     thumbnail: "",
                     video: "/videos/wlc-video.mp4",
+                    githubUrl: "https://appdevclub.com/",
                     tech: [],
                   },
                   {
