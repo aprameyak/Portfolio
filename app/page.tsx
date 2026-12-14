@@ -441,11 +441,15 @@ export default function Home() {
               ].map((badgeId) => (
                 <div
                   key={badgeId}
-                  data-iframe-width="150"
-                  data-iframe-height="270"
-                  data-share-badge-id={badgeId}
-                  data-share-badge-host="https://www.credly.com"
-                />
+                  className="flex w-full items-center justify-center rounded-2xl sm:rounded-[2.5rem] overflow-hidden border border-border bg-background py-6"
+                >
+                  <div
+                    data-iframe-width="150"
+                    data-iframe-height="270"
+                    data-share-badge-id={badgeId}
+                    data-share-badge-host="https://www.credly.com"
+                  />
+                </div>
               ))}
             </div>
             <Script
