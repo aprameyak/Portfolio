@@ -291,6 +291,8 @@ export default function Home() {
                     thumbnail: "/msftlogo.png",
                     video: "",
                     githubUrl: "https://www.microsoft.com/",
+                    linkLogo: "/logos/microsoft.svg",
+                    linkLabel: "Microsoft",
                     tech: [],
                   },
                   {
@@ -301,6 +303,8 @@ export default function Home() {
                     thumbnail: "/lmlogo.png",
                     video: "",
                     githubUrl: "https://www.lockheedmartin.com/",
+                    linkLogo: "/logos/lockheedmartin.svg",
+                    linkLabel: "Lockheed Martin",
                     tech: [],
                   },
                   {
@@ -371,6 +375,8 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/scout_vid.mp4",
                     githubUrl: "https://appdevclub.com/",
+                    linkLogo: "/logos/appdevclub.png",
+                    linkLabel: "App Dev Club",
                     tech: [],
                   },
                   {
@@ -381,6 +387,8 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/bah-video.mp4",
                     githubUrl: "https://appdevclub.com/",
+                    linkLogo: "/logos/appdevclub.png",
+                    linkLabel: "App Dev Club",
                     tech: [],
                   },
                   {
@@ -391,6 +399,8 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/wlc-video.mp4",
                     githubUrl: "https://appdevclub.com/",
+                    linkLogo: "/logos/appdevclub.png",
+                    linkLabel: "App Dev Club",
                     tech: [],
                   },
                   {

@@ -30,6 +30,8 @@ interface Project {
   thumbnail: string;
   video: string;
   githubUrl?: string;
+  linkLogo?: string;
+  linkLabel?: string;
   projectName?: string;
   company?: string;
   shortDescription?: string;
@@ -344,8 +346,21 @@ export function VideoCard({
                 {project.githubUrl && (
                   <div className="flex shrink-0 items-center justify-end ml-auto">
                     <ProjectActionButton
-                      icon={<GithubIcon className="size-5" />}
-                      label="GitHub"
+                      icon={
+                        project.linkLogo ? (
+                          <img
+                            src={project.linkLogo}
+                            alt={project.linkLabel}
+                            className={cn(
+                              "h-4 w-auto brightness-0",
+                              !isHovered && "invert",
+                            )}
+                          />
+                        ) : (
+                          <GithubIcon className="size-5" />
+                        )
+                      }
+                      label={project.linkLogo ? undefined : "GitHub"}
                       url={project.githubUrl}
                       expanded={isHovered}
                     />
