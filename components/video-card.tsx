@@ -35,7 +35,6 @@ interface Project {
   projectName?: string;
   company?: string;
   shortDescription?: string;
-  tech?: string[];
 }
 
 interface VideoCardProps {
@@ -311,18 +310,6 @@ export function VideoCard({
                   >
                     {project.company}
                   </p>
-                  {isHovered && project.tech && project.tech.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.map((tech, index) => (
-                        <span
-                          key={index}
-                          className="rounded-full border border-border bg-secondary px-2 py-1 text-xs text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                 </div>
               )}
             </div>

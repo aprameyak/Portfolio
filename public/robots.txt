@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://aprameyak.vercel.app/sitemap.xml 
+Sitemap: https://aprameyakannan.com/sitemap.xml 

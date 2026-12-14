@@ -10,7 +10,7 @@ const geist = Geist({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aprameyak.vercel.app"),
+  metadataBase: new URL("https://aprameyakannan.com"),
   title: "Aprameya Kannan",
   description: "Aprameya Kannan - Full-stack web developer specializing in TypeScript, React, Python, and AI integration. Portfolio showcasing full-stack applications, AI automation projects, and innovative web solutions.",
   keywords: [
@@ -18,11 +18,9 @@ export const metadata: Metadata = {
     "aprameyak",
     "full-stack developer",
     "web developer",
-    "Cornell University",
     "TypeScript developer",
     "React developer",
     "Python developer",
-    "New York developer",
     "software engineer",
     "AI integration",
     "full-stack applications",
@@ -36,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Aprameya Kannan",
     description: "Full-stack web developer specializing in TypeScript, React, Python, and AI integration.",
-    url: "https://aprameyak.vercel.app",
+    url: "https://aprameyakannan.com",
     siteName: "Aprameya Kannan Portfolio",
     locale: "en_US",
     type: "website",
@@ -75,7 +73,7 @@ const jsonLd = {
   alternateName: "aprameyak",
   jobTitle: "Full-Stack Web Developer",
   email: "aprameyakannan@gmail.com",
-  url: "https://www.linkedin.com/in/aprameyak",
+  url: "https://aprameyakannan.com",
   sameAs: [
     "https://www.linkedin.com/in/aprameyak",
     "https://github.com/aprameyak"

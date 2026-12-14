@@ -5,7 +5,7 @@ import { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://aprameyak.vercel.app',
+      url: 'https://aprameyakannan.com',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,

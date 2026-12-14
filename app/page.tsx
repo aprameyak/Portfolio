@@ -293,7 +293,6 @@ export default function Home() {
                     githubUrl: "https://www.microsoft.com/",
                     linkLogo: "/logos/microsoft.svg",
                     linkLabel: "Microsoft",
-                    tech: [],
                   },
                   {
                     id: 11,
@@ -305,7 +304,6 @@ export default function Home() {
                     githubUrl: "https://www.lockheedmartin.com/",
                     linkLogo: "/logos/lockheedmartin.svg",
                     linkLabel: "Lockheed Martin",
-                    tech: [],
                   },
                   {
                     id: 12,
@@ -315,7 +313,6 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/chalkline-video.mp4",
                     githubUrl: "https://github.com/HackedRico/chalkline",
-                    tech: [],
                   },
                   {
                     id: 1,
@@ -325,7 +322,6 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/datavision_vid.mp4",
                     githubUrl: "https://github.com/aprameyak/DataVision",
-                    tech: [],
                   },
                   {
                     id: 2,
@@ -335,7 +331,6 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/nara-video.mp4",
                     githubUrl: "https://github.com/aprameyak/Nara",
-                    tech: [],
                   },
                   {
                     id: 3,
@@ -345,7 +340,6 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/pathos-video.mp4",
                     githubUrl: "https://github.com/aprameyak/Pathos",
-                    tech: [],
                   },
                   {
                     id: 4,
@@ -355,7 +349,6 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/philawatch-video.mp4",
                     githubUrl: "https://github.com/aprameyak/PhilaWatch",
-                    tech: [],
                   },
                   {
                     id: 5,
@@ -365,7 +358,6 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/ironminer-video.mp4",
                     githubUrl: "https://github.com/aprameyak/IronMiner",
-                    tech: [],
                   },
                   {
                     id: 7,
@@ -377,7 +369,6 @@ export default function Home() {
                     githubUrl: "https://appdevclub.com/",
                     linkLogo: "/logos/appdevclub.png",
                     linkLabel: "App Dev Club",
-                    tech: [],
                   },
                   {
                     id: 8,
@@ -389,7 +380,6 @@ export default function Home() {
                     githubUrl: "https://appdevclub.com/",
                     linkLogo: "/logos/appdevclub.png",
                     linkLabel: "App Dev Club",
-                    tech: [],
                   },
                   {
                     id: 9,
@@ -401,7 +391,6 @@ export default function Home() {
                     githubUrl: "https://appdevclub.com/",
                     linkLogo: "/logos/appdevclub.png",
                     linkLabel: "App Dev Club",
-                    tech: [],
                   },
                   {
                     id: 6,
@@ -411,7 +400,6 @@ export default function Home() {
                     thumbnail: "",
                     video: "/videos/terrapinmarketplace-video.mp4",
                     githubUrl: "https://github.com/aprameyak/cmsc335-final-project",
-                    tech: [],
                   },
                 ].map((project) => (
                   <VideoCard
