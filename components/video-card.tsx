@@ -206,7 +206,7 @@ export function VideoCard({
           step={0.001}
           value={progress}
           onChange={(e) => handleScrub(parseFloat(e.target.value))}
-          className="flex-1 h-1.5 bg-white/30 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:cursor-pointer"
+          className="min-w-0 flex-1 h-1.5 bg-white/30 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:cursor-pointer"
         />
         <span className="text-xs text-white/90 font-mono tabular-nums shrink-0">
           {formatTime(currentTime)} / {formatTime(duration)}
@@ -237,7 +237,11 @@ export function VideoCard({
       <div
         className={cn(
           "relative w-full overflow-hidden bg-black transition-[height] duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)]",
-          isHovered ? "h-[75vw] sm:h-[445px]" : "h-[202px]",
+          isHovered
+            ? "h-[75vw] sm:h-[445px]"
+            : project.thumbnail && !project.video
+              ? "h-[248px] sm:h-[202px]"
+              : "h-[202px]",
         )}
       >
         {shouldLoadVideo && project.video ? (
@@ -262,13 +266,15 @@ export function VideoCard({
         ) : project.thumbnail ? (
           <img
             src={project.thumbnail}
-            alt={project.projectName || "Project thumbnail"}
+            alt={project.linkLabel || project.company || project.projectName || "Project thumbnail"}
             className={cn(
-              "absolute inset-0 h-full w-full transition-all duration-700",
-              !project.video
-                ? "object-contain p-8"
-                : "object-cover",
-              !isActive && "brightness-[2] saturate-0",
+              "absolute transition-all duration-700",
+              !project.video && !isHovered
+                ? "right-5 top-1/2 h-10 w-auto max-w-[34%] -translate-y-1/2 rounded bg-white object-contain sm:right-8 sm:h-14"
+                : !project.video
+                  ? "inset-0 h-full w-full object-contain p-8"
+                  : "inset-0 h-full w-full object-cover",
+              !project.video ? "" : !isActive && "brightness-[2] saturate-0",
             )}
           />
         ) : null}
@@ -278,7 +284,11 @@ export function VideoCard({
         <div
           className={cn(
             "relative z-30 overflow-hidden transition-[margin-top] duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)]",
-            isHovered ? "mt-0" : "-mt-[202px]",
+            isHovered
+              ? "mt-0"
+              : project.thumbnail && !project.video
+                ? "-mt-[248px] sm:-mt-[202px]"
+                : "-mt-[202px]",
           )}
         >
           <div
@@ -288,7 +298,12 @@ export function VideoCard({
             )}
           />
 
-          <div className="relative px-4 sm:px-8 flex flex-col justify-center min-h-[162px] py-5">
+          <div
+            className={cn(
+              "relative px-4 sm:px-8 flex flex-col justify-center min-h-[162px] py-5",
+              project.thumbnail && !project.video && !isHovered && "pr-28 sm:pr-40",
+            )}
+          >
             <div className="space-y-3">
               {project.projectName && (
                 <h3
@@ -315,11 +330,16 @@ export function VideoCard({
             </div>
 
             {(project.shortDescription || project.githubUrl) && (
-              <div className="flex items-start justify-between gap-4 sm:gap-6 pt-4">
+              <div
+                className={cn(
+                  "flex items-start justify-between gap-4 sm:gap-6 pt-4",
+                  project.linkLogo && "max-sm:flex-col max-sm:items-start",
+                )}
+              >
                 {project.shortDescription ? (
                   <p
                     className={cn(
-                      "flex-1 sm:flex-[0_0_70%] text-sm leading-tight transition-colors duration-[800ms]",
+                      "min-w-0 flex-1 sm:flex-[0_0_70%] text-sm leading-tight transition-colors duration-[800ms]",
                       isHovered
                         ? "text-muted-foreground"
                         : "text-white/70 line-clamp-2 md:line-clamp-none",
@@ -331,7 +351,12 @@ export function VideoCard({
                   <div className="flex-1" />
                 )}
                 {project.githubUrl && (
-                  <div className="flex shrink-0 items-center justify-end ml-auto">
+                  <div
+                    className={cn(
+                      "flex shrink-0 items-center justify-end",
+                      project.linkLogo ? "max-sm:ml-0 sm:ml-auto" : "ml-auto",
+                    )}
+                  >
                     <ProjectActionButton
                       icon={
                         project.linkLogo ? (
