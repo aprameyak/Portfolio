@@ -309,7 +309,7 @@ export default function Home() {
                     shortDescription: "Pins each line of a contractor’s quote to a 3D model so homeowners can see exactly what the price covers.",
                     thumbnail: "",
                     video: "/videos/chalkline-video.mp4",
-                    githubUrl: "https://github.com/HackedRico/chalkline",
+                    githubUrl: "https://github.com/aprameyak/chalkline",
                   },
                   {
                     id: 1,
