@@ -5,6 +5,12 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { VideoCard } from "@/components/video-card";
 
+const groupByCategory = <T extends { category: string }>(projects: T[]) =>
+  [...new Set(projects.map((project) => project.category))].map((label) => ({
+    label,
+    projects: projects.filter((project) => project.category === label),
+  }));
+
 export default function Home() {
   const [activeSection, setActiveSection] = useState("");
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
@@ -278,10 +284,11 @@ export default function Home() {
             </div>
 
             <div className="w-full">
-              <div className="flex flex-col gap-4">
-                {[
+              <div className="flex flex-col gap-6">
+                {groupByCategory([
                   {
                     id: 10,
+                    category: "Internships",
                     projectName: "Software Engineer Intern",
                     company: "Microsoft",
                     shortDescription: "M365 Copilot Growth, Value, and Gamification",
@@ -293,6 +300,7 @@ export default function Home() {
                   },
                   {
                     id: 11,
+                    category: "Internships",
                     projectName: "Software Engineer Intern",
                     company: "Lockheed Martin",
                     shortDescription: "Lean Agile Center of Excellence",
@@ -304,6 +312,7 @@ export default function Home() {
                   },
                   {
                     id: 12,
+                    category: "Hackathons",
                     projectName: "Chalkline",
                     company: "UMD × Startup Shell Hackathon 2026",
                     shortDescription: "Pins each line of a contractor’s quote to a 3D model so homeowners can see exactly what the price covers.",
@@ -313,6 +322,7 @@ export default function Home() {
                   },
                   {
                     id: 1,
+                    category: "Hackathons",
                     projectName: "DataVision",
                     company: "Bitcamp 2025",
                     shortDescription: "Turns data into real-time business insights and visualizations.",
@@ -322,6 +332,7 @@ export default function Home() {
                   },
                   {
                     id: 2,
+                    category: "Hackathons",
                     projectName: "Nara",
                     company: "Bitcamp 2026",
                     shortDescription: "Automated security vulnerability scanner with analysis and prioritization.",
@@ -331,6 +342,7 @@ export default function Home() {
                   },
                   {
                     id: 3,
+                    category: "Hackathons",
                     projectName: "Pathos",
                     company: "",
                     shortDescription: "Real-time face recognition and emotion classification system.",
@@ -340,6 +352,7 @@ export default function Home() {
                   },
                   {
                     id: 4,
+                    category: "Hackathons",
                     projectName: "PhilaWatch",
                     company: "PennApps 2025",
                     shortDescription: "Crime data visualization and public safety analytics platform.",
@@ -349,6 +362,7 @@ export default function Home() {
                   },
                   {
                     id: 5,
+                    category: "Hackathons",
                     projectName: "IronMiner",
                     company: "IronSiteXUMD 2026",
                     shortDescription: "Workplace safety monitoring with PPE detection and zone analysis.",
@@ -358,6 +372,7 @@ export default function Home() {
                   },
                   {
                     id: 7,
+                    category: "App Dev",
                     projectName: "MITRE SCOUT",
                     company: "App Dev Club · Spring 2026",
                     shortDescription: "Security compliance and vulnerability assessment platform.",
@@ -369,6 +384,7 @@ export default function Home() {
                   },
                   {
                     id: 8,
+                    category: "App Dev",
                     projectName: "Audit Assistant",
                     company: "App Dev Club · Fall 2025",
                     shortDescription: "Automated audit workflow tool for financial compliance and reporting.",
@@ -380,6 +396,7 @@ export default function Home() {
                   },
                   {
                     id: 9,
+                    category: "App Dev",
                     projectName: "Warriors Legacy Care",
                     company: "App Dev Club · Spring 2025",
                     shortDescription: "Healthcare management platform for patient care coordination.",
@@ -391,6 +408,7 @@ export default function Home() {
                   },
                   {
                     id: 6,
+                    category: "Miscellaneous",
                     projectName: "Terrapin Marketplace",
                     company: "CS Final Project",
                     shortDescription: "E-commerce platform built with full-stack JavaScript technologies.",
@@ -398,20 +416,32 @@ export default function Home() {
                     video: "/videos/terrapinmarketplace-video.mp4",
                     githubUrl: "https://github.com/aprameyak/cmsc335-final-project",
                   },
-                ].map((project) => (
-                  <VideoCard
-                    key={project.id}
-                    project={project}
-                    isHovered={
-                      hoveredId === project.id || linkedVideoId === project.id
-                    }
-                    onHoverChange={(hovered) => {
-                      if (linkedVideoId !== null) {
-                        setLinkedVideoId(null);
-                      }
-                      setHoveredId(hovered ? project.id : null);
-                    }}
-                  />
+                ]).map(({ label, projects }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col gap-3 sm:flex-row sm:gap-6 rounded-3xl bg-purple-accent/10 p-3 sm:p-4"
+                  >
+                    <div className="sm:w-28 shrink-0 px-1 sm:px-2 sm:pt-3 text-xs font-mono uppercase tracking-widest text-violet-600/80 dark:text-purple-accent">
+                      {label}
+                    </div>
+                    <div className="flex flex-1 flex-col gap-4 min-w-0">
+                      {projects.map((project) => (
+                        <VideoCard
+                          key={project.id}
+                          project={project}
+                          isHovered={
+                            hoveredId === project.id || linkedVideoId === project.id
+                          }
+                          onHoverChange={(hovered) => {
+                            if (linkedVideoId !== null) {
+                              setLinkedVideoId(null);
+                            }
+                            setHoveredId(hovered ? project.id : null);
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
