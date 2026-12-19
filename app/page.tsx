@@ -284,7 +284,7 @@ export default function Home() {
             </div>
 
             <div className="w-full">
-              <div className="flex flex-col gap-12">
+              <div className="flex flex-col gap-16">
                 {groupByCategory([
                   {
                     id: 10,
@@ -423,17 +423,27 @@ export default function Home() {
                   );
                   return (
                     <div key={label} className="relative">
-                      {/* Backdrop only: absolutely placed, so it takes no space and moves nothing. */}
+                      {/* A soft wash behind the group, feathered to nothing at its edges so it reads as the page's own background. Absolutely placed: takes no space. */}
                       <div
                         aria-hidden
-                        className={`pointer-events-none absolute -inset-x-3 -bottom-3 -top-9 rounded-3xl bg-purple-accent/10 transition-opacity duration-300 xl:-left-44 xl:-top-3 ${
+                        className={`pointer-events-none absolute -inset-x-16 -inset-y-10 bg-purple-accent/15 transition-opacity duration-500 xl:-left-56 ${
+                          active ? "opacity-100" : "opacity-0"
+                        }`}
+                        style={{
+                          WebkitMaskImage:
+                            "radial-gradient(closest-side, #000 55%, transparent 100%)",
+                          maskImage:
+                            "radial-gradient(closest-side, #000 55%, transparent 100%)",
+                        }}
+                      />
+                      <span
+                        aria-hidden
+                        className={`pointer-events-none absolute -top-7 left-0 text-xs font-mono uppercase tracking-widest text-violet-600/70 transition-opacity duration-500 xl:-left-40 xl:top-1 dark:text-purple-accent ${
                           active ? "opacity-100" : "opacity-0"
                         }`}
                       >
-                        <span className="absolute left-4 top-3 text-xs font-mono uppercase tracking-widest text-violet-600/80 dark:text-purple-accent">
-                          {label}
-                        </span>
-                      </div>
+                        {label}
+                      </span>
                       <div className="relative flex flex-col gap-4">
                         {projects.map((project) => (
                           <VideoCard
