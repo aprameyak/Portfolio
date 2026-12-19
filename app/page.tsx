@@ -284,7 +284,7 @@ export default function Home() {
             </div>
 
             <div className="w-full">
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-12">
                 {groupByCategory([
                   {
                     id: 10,
@@ -416,33 +416,44 @@ export default function Home() {
                     video: "/videos/terrapinmarketplace-video.mp4",
                     githubUrl: "https://github.com/aprameyak/cmsc335-final-project",
                   },
-                ]).map(({ label, projects }) => (
-                  <div
-                    key={label}
-                    className="flex flex-col gap-3 sm:flex-row sm:gap-6 rounded-3xl bg-purple-accent/10 p-3 sm:p-4"
-                  >
-                    <div className="sm:w-28 shrink-0 px-1 sm:px-2 sm:pt-3 text-xs font-mono uppercase tracking-widest text-violet-600/80 dark:text-purple-accent">
-                      {label}
-                    </div>
-                    <div className="flex flex-1 flex-col gap-4 min-w-0">
-                      {projects.map((project) => (
-                        <VideoCard
-                          key={project.id}
-                          project={project}
-                          isHovered={
-                            hoveredId === project.id || linkedVideoId === project.id
-                          }
-                          onHoverChange={(hovered) => {
-                            if (linkedVideoId !== null) {
-                              setLinkedVideoId(null);
+                ]).map(({ label, projects }) => {
+                  const active = projects.some(
+                    (project) =>
+                      hoveredId === project.id || linkedVideoId === project.id,
+                  );
+                  return (
+                    <div key={label} className="relative">
+                      {/* Backdrop only: absolutely placed, so it takes no space and moves nothing. */}
+                      <div
+                        aria-hidden
+                        className={`pointer-events-none absolute -inset-x-3 -bottom-3 -top-9 rounded-3xl bg-purple-accent/10 transition-opacity duration-300 xl:-left-44 xl:-top-3 ${
+                          active ? "opacity-100" : "opacity-0"
+                        }`}
+                      >
+                        <span className="absolute left-4 top-3 text-xs font-mono uppercase tracking-widest text-violet-600/80 dark:text-purple-accent">
+                          {label}
+                        </span>
+                      </div>
+                      <div className="relative flex flex-col gap-4">
+                        {projects.map((project) => (
+                          <VideoCard
+                            key={project.id}
+                            project={project}
+                            isHovered={
+                              hoveredId === project.id || linkedVideoId === project.id
                             }
-                            setHoveredId(hovered ? project.id : null);
-                          }}
-                        />
-                      ))}
+                            onHoverChange={(hovered) => {
+                              if (linkedVideoId !== null) {
+                                setLinkedVideoId(null);
+                              }
+                              setHoveredId(hovered ? project.id : null);
+                            }}
+                          />
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
