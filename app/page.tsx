@@ -5,6 +5,20 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { VideoCard } from "@/components/video-card";
 
+const CATEGORIES: { label: string; ids: number[] }[] = [
+  { label: "Internships", ids: [10, 11] },
+  { label: "Hackathons", ids: [12, 1, 2, 3, 4, 5] },
+  { label: "App Dev", ids: [7, 8, 9] },
+  { label: "Miscellaneous", ids: [6] },
+];
+
+function groupByCategory<T extends { id: number }>(projects: T[]) {
+  return CATEGORIES.map(({ label, ids }) => ({
+    label,
+    projects: projects.filter((project) => ids.includes(project.id)),
+  })).filter((group) => group.projects.length > 0);
+}
+
 export default function Home() {
   const [activeSection, setActiveSection] = useState("");
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
@@ -278,8 +292,8 @@ export default function Home() {
             </div>
 
             <div className="w-full">
-              <div className="flex flex-col gap-4">
-                {[
+              <div className="flex flex-col gap-6">
+                {groupByCategory([
                   {
                     id: 10,
                     projectName: "Software Engineer Intern",
@@ -398,20 +412,32 @@ export default function Home() {
                     video: "/videos/terrapinmarketplace-video.mp4",
                     githubUrl: "https://github.com/aprameyak/cmsc335-final-project",
                   },
-                ].map((project) => (
-                  <VideoCard
-                    key={project.id}
-                    project={project}
-                    isHovered={
-                      hoveredId === project.id || linkedVideoId === project.id
-                    }
-                    onHoverChange={(hovered) => {
-                      if (linkedVideoId !== null) {
-                        setLinkedVideoId(null);
-                      }
-                      setHoveredId(hovered ? project.id : null);
-                    }}
-                  />
+                ]).map(({ label, projects }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col gap-3 sm:flex-row sm:gap-6 rounded-3xl bg-foreground/[0.03] p-3 sm:p-4"
+                  >
+                    <div className="sm:w-28 shrink-0 px-1 sm:px-2 sm:pt-3 text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                      {label}
+                    </div>
+                    <div className="flex flex-1 flex-col gap-4 min-w-0">
+                      {projects.map((project) => (
+                        <VideoCard
+                          key={project.id}
+                          project={project}
+                          isHovered={
+                            hoveredId === project.id || linkedVideoId === project.id
+                          }
+                          onHoverChange={(hovered) => {
+                            if (linkedVideoId !== null) {
+                              setLinkedVideoId(null);
+                            }
+                            setHoveredId(hovered ? project.id : null);
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
